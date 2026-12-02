@@ -164,7 +164,15 @@ def max_subseq(n, t):
     >>> [type(x).__name__ for x in ast.walk(tree) if type(x).__name__ in ('For', 'While')]
     []
     """
-    "*** YOUR CODE HERE ***"
+    #  注意不是连续的子序列
+    if t == 0:
+        return 0
+    if n == 0:
+        return 0
+    rest, last = n // 10, n % 10
+    without_last = max_subseq(rest, t)
+    with_last = max_subseq(rest, t - 1) * 10 + last
+    return max(without_last, with_last)
 
 
 def print_move(origin, destination):
